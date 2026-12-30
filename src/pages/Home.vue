@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, computed, onBeforeUnmount } from 'vue'
-import { Github, Linkedin, Download, Copy, Check } from 'lucide-vue-next'
+import { Download, Copy, Check } from '@lucide/vue'
+import BrandIcon from '@/components/BrandIcon.vue'
 import ProjectCard from '@/components/ProjectCard.vue'
 import ExperimentCard from '@/components/ExperimentCard.vue'
 import TechBadge from '@/components/TechBadge.vue'
@@ -133,12 +134,12 @@ onBeforeUnmount(() => clearTimeout(copyTimer))
           <ul class="contact-links">
             <li>
               <a href="https://github.com/DiegoOF07" target="_blank" rel="noopener noreferrer">
-                <Github :size="18" aria-hidden="true" /> GitHub
+                <BrandIcon name="github" :size="18" /> GitHub
               </a>
             </li>
             <li>
               <a href="https://linkedin.com/in/diego-flores-gt" target="_blank" rel="noopener noreferrer">
-                <Linkedin :size="18" aria-hidden="true" /> LinkedIn
+                <BrandIcon name="linkedin" :size="18" /> LinkedIn
               </a>
             </li>
             <li>

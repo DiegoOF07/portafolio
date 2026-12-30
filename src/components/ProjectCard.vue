@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, onMounted, onUnmounted } from 'vue'
-import { Link, Github, Lock } from 'lucide-vue-next'
+import { Link, Lock } from '@lucide/vue'
+import BrandIcon from '@/components/BrandIcon.vue'
 import TechBadge from './TechBadge.vue'
 import MediaSlot from '@/components/MediaSlot.vue'
 import MetricCounter from '@/components/MetricCounter.vue'
@@ -41,7 +42,7 @@ onUnmounted(() => observer?.disconnect())
 </script>
 
 <template>
-  <article ref="root" :class="['project', { 'project--lead': project.lead }]" :data-target="project.slug">
+  <article ref="root" class="project" :data-target="project.slug">
     <div class="project-media">
       <MediaSlot :media="thumb" focus="left top" />
     </div>
@@ -84,7 +85,7 @@ onUnmounted(() => observer?.disconnect())
           target="_blank"
           rel="noopener noreferrer"
         >
-          <Github :size="16" aria-hidden="true" /> {{ t(repo.label) }}
+          <BrandIcon name="github" :size="16" /> {{ t(repo.label) }}
         </a>
       </footer>
 
@@ -212,18 +213,8 @@ h3 {
   font-size: var(--step-2);
 }
 
-/* Pieza principal: más ancha y con el título más grande */
-.project--lead {
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-}
-
-.project--lead h3 {
-  font-size: var(--step-4);
-}
-
 @media (max-width: 900px) {
-  .project,
-  .project--lead {
+  .project {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
       'media'

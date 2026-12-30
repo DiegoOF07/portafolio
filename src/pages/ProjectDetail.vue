@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { ref, computed, watch } from 'vue'
 import { useRoute } from 'vue-router'
-import { ArrowLeft, Link, Github, Lock, Expand } from 'lucide-vue-next'
+import { ArrowLeft, Link, Lock, Expand } from '@lucide/vue'
+import BrandIcon from '@/components/BrandIcon.vue'
 import { Swiper, SwiperSlide } from 'swiper/vue'
 import { Navigation, Pagination, Keyboard, A11y } from 'swiper/modules'
 import MediaSlot from '@/components/MediaSlot.vue'
@@ -137,7 +138,7 @@ const onSlideChange = (swiper: any) => {
             :aria-label="m.project.goToImage(idx + 1)"
             :aria-current="activeIndex === idx ? 'true' : 'false'"
           >
-            <MediaSlot :media="shot" aspect="4/3" class="thumb-media" />
+            <MediaSlot :media="shot" aspect="16/9" class="thumb-media" />
           </button>
         </div>
       </div>
@@ -154,7 +155,7 @@ const onSlideChange = (swiper: any) => {
           target="_blank"
           rel="noopener noreferrer"
         >
-          <Github :size="18" /> {{ t(repo.label) }}
+          <BrandIcon name="github" :size="18" /> {{ t(repo.label) }}
         </a>
         <span v-if="project.links.privacyNote" class="privacy-note">
           <Lock :size="16" /> {{ t(project.links.privacyNote) }}

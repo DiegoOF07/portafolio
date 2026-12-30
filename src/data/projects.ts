@@ -1,6 +1,7 @@
 // Fuente de datos para proyectos destacados y experimentales.
 
 import type { Localized } from '@/i18n'
+import { projectMeta } from '@/data/project-meta'
 
 import goLogo from '@/assets/logos/go.svg'
 import vueLogo from '@/assets/logos/vue.svg'
@@ -44,11 +45,12 @@ import optimizadorRutasEn from '@/assets/img/optimizador-rutas.en.svg'
 import graficasRust from '@/assets/img/graficas-rust.webp'
 import analizadorSintactico from '@/assets/img/analizador-sintactico.webp'
 
-import mcpCli from '@/assets/img/01_mcp-cli.webp'
-import mcpCliConsulta from '@/assets/img/02_mcp-cli-complex-query.webp'
-import mcpCliRegistro from '@/assets/img/03_mcp-cli-config.webp'
-import mcpWebConfirmacion from '@/assets/img/04_mcp-web-permission-modal.webp'
-import mcpWebResultado from '@/assets/img/05_mcp-web-restock-results.webp'
+import mcpDisponibilidad from '@/assets/img/mcp-comanda-disponibilidad.webp'
+import mcpDetalles from '@/assets/img/mcp-comanda-detalles.webp'
+import mcpConfirmacion from '@/assets/img/mcp-comanda-confirmacion.webp'
+import mcpAjuste from '@/assets/img/mcp-comanda-ajuste.webp'
+import mcpPermiso from '@/assets/img/mcp-comanda-permiso.webp'
+import mcpTerminal from '@/assets/img/mcp-comanda-terminal.webp'
 
 export interface TechRef {
   name: string
@@ -91,8 +93,6 @@ export interface FeaturedProject {
   media: MediaAsset
   // Miniatura propia cuando media es un diagrama con texto muy pequeño para la tarjeta
   thumb?: MediaAsset
-  // Pieza principal de la sección: miniatura más ancha y título más grande
-  lead?: boolean
   // Texto reducido: sin reto técnico ni estado
   compact?: boolean
   // Derivado (withDerivedDetail): solo si hay galería o secciones, para no enlazar a una página vacía
@@ -126,12 +126,7 @@ const withDerivedDetail = (p: FeaturedProjectData): FeaturedProject => ({
 const featuredProjectData: FeaturedProjectData[] = [
   {
     slug: 'diskflow',
-    lead: true,
-    title: { es: 'DiskFlow, auditor visual de almacenamiento', en: 'DiskFlow, a visual storage auditor' },
-    tagline: {
-      es: 'Aplicación de escritorio que muestra en qué se va el espacio de un workspace de desarrollo (proyectos, dependencias, artefactos de build) mediante un treemap y una tabla sincronizados, sin modificar nunca tus archivos.',
-      en: 'A desktop app that shows where the space goes in a development workspace (projects, dependencies, build artifacts) through a synchronized treemap and table, without ever modifying your files.',
-    },
+    ...projectMeta['diskflow'],
     context: {
       es: 'Proyecto personal · individual · 2026 · en desarrollo activo',
       en: 'Personal project · solo · 2026 · in active development',
@@ -256,11 +251,7 @@ const featuredProjectData: FeaturedProjectData[] = [
   },
   {
     slug: 'dapa-logistica',
-    title: { es: 'Sistema administrativo de logística', en: 'Logistics management system' },
-    tagline: {
-      es: 'Plataforma para gestionar empleados, vehículos y cotizaciones de una empresa real de transporte.',
-      en: 'A platform to manage the employees, vehicles and price quotes of a real transportation company.',
-    },
+    ...projectMeta['dapa-logistica'],
     context: {
       es: 'Proyecto académico · en equipo · cliente real (transporte) · 1 año · Scrum/Jira',
       en: 'Academic project · team · real client (transportation) · 1 year · Scrum/Jira',
@@ -369,11 +360,7 @@ const featuredProjectData: FeaturedProjectData[] = [
   },
   {
     slug: 'mcp-desde-cero',
-    title: { es: 'Cliente y servidor MCP desde cero', en: 'MCP client and server from scratch' },
-    tagline: {
-      es: 'Asistente conversacional que responde sobre recetas, inventario y alérgenos de un restaurante con un cliente capaz de hablar con cualquier servidor MCP y un servidor propio que resuelve el dominio.',
-      en: "A conversational assistant that answers questions about a restaurant's recipes, inventory and allergens, with a client that can talk to any MCP server and a server of my own that handles the domain.",
-    },
+    ...projectMeta['mcp-desde-cero'],
     context: { es: 'Proyecto académico · individual · septiembre 2026', en: 'Academic project · solo · September 2026' },
     kind: { es: 'Académico · individual', en: 'Academic · solo' },
     challenge: {
@@ -417,42 +404,42 @@ const featuredProjectData: FeaturedProjectData[] = [
       gallery: [
         {
           type: 'image',
-          src: mcpCli,
+          src: mcpDetalles,
           alt: {
-            es: 'Arranque del cliente en la terminal: la sesión con rol de administrador, el servidor declarado en mcp.servers.json, el catálogo de las cinco herramientas con su descripción y una primera pregunta que dispara una llamada al protocolo',
-            en: 'The client starting in the terminal: the session with the administrator role, the server declared in mcp.servers.json, the catalog of the five tools with their descriptions, and a first question that triggers a protocol call',
+            es: '«Ver detalles» abierto en un resultado: la herramienta get_dish_availability, el servidor que la expone y los argumentos en JSON',
+            en: '"See details" open on a result: the get_dish_availability tool, the server that exposes it and the arguments as JSON',
           },
         },
         {
           type: 'image',
-          src: mcpCliConsulta,
+          src: mcpConfirmacion,
           alt: {
-            es: 'Una sola pregunta encadena cuatro llamadas a herramientas; la respuesta lista los ingredientes con sus alérgenos y distingue el platillo que sí alcanza para dos porciones del que no, indicando cuánto queso falta',
-            en: 'A single question chains four tool calls; the answer lists the ingredients with their allergens and tells apart the dish that has enough for two portions from the one that does not, stating how much cheese is missing',
+            es: 'Antes de modificar datos, el cliente pregunta en lenguaje de cocina: «¿Descontar 200 g de Lechuga?», con los argumentos técnicos a un clic',
+            en: 'Before changing data, the client asks in kitchen language whether to deduct 200 g of lettuce, with the technical arguments one click away',
           },
         },
         {
           type: 'image',
-          src: mcpCliRegistro,
+          src: mcpAjuste,
           alt: {
-            es: 'El comando /log muestra el registro de la sesión: cada petición tools/call emparejada con su respuesta y su marca de tiempo, junto a la lista de servidores conectados y sus herramientas',
-            en: 'The /log command shows the session log: each tools/call request paired with its response and timestamp, next to the list of connected servers and their tools',
+            es: 'Tras confirmar, el ticket muestra el inventario actualizado: la lechuga pasa de 500 a 300 gramos',
+            en: 'After confirming, the ticket shows the updated inventory: lettuce goes from 500 to 300 grams',
           },
         },
         {
           type: 'image',
-          src: mcpWebConfirmacion,
+          src: mcpPermiso,
           alt: {
-            es: 'Interfaz web: antes de ejecutar una operación que modifica datos, el cliente pide confirmación y muestra la herramienta, cada argumento y la clave de idempotencia',
-            en: 'Web interface: before running an operation that modifies data, the client asks for confirmation and shows the tool, each argument and the idempotency key',
+            es: 'Con el rol Mesero, el servidor rechaza el mismo ajuste aunque se haya confirmado en la interfaz, y el ticket explica por qué',
+            en: 'With the waiter role, the server rejects the same adjustment even though it was confirmed in the interface, and the ticket explains why',
           },
         },
         {
           type: 'image',
-          src: mcpWebResultado,
+          src: mcpTerminal,
           alt: {
-            es: 'Tras confirmar, el inventario de queso pasa de 40 a 240 gramos y el asistente explica que el queso es el cuello de botella: alcanza para tres hamburguesas',
-            en: 'After confirming, the cheese inventory goes from 40 to 240 grams and the assistant explains that cheese is the bottleneck: there is enough for three burgers',
+            es: 'El mismo flujo en la terminal: la búsqueda del ingrediente, el recuadro de confirmación y el inventario actualizado',
+            en: 'The same flow in the terminal: the ingredient search, the confirmation box and the updated inventory',
           },
         },
       ],
@@ -480,8 +467,8 @@ const featuredProjectData: FeaturedProjectData[] = [
         {
           heading: { es: 'Arquitectura del cliente', en: 'Client architecture' },
           body: {
-            es: 'Lo interesante es que no está atado a este servidor. Los servidores se declaran en un archivo de configuración y sus herramientas se fusionan en un único catálogo que se le ofrece al modelo; si dos servidores exponen una herramienta con el mismo nombre, el cliente falla de forma explícita en vez de elegir uno en silencio. Habla igual con un servidor local levantado como subproceso que con uno remoto por HTTP con token, que es como están tomadas las capturas. El proveedor del modelo también está detrás de una interfaz, así que cambiarlo no toca la lógica del protocolo, y existe un proveedor de demostración que ejercita todo el flujo sin necesidad de una API key.',
-            en: 'The interesting part is that it is not tied to this server. Servers are declared in a configuration file and their tools are merged into a single catalog offered to the model; if two servers expose a tool with the same name, the client fails explicitly instead of silently picking one. It talks the same way to a local server spawned as a subprocess and to a remote one over HTTP with a token, which is how the screenshots were taken. The model provider also sits behind an interface, so swapping it does not touch the protocol logic, and a demo provider exercises the whole flow without needing an API key.',
+            es: 'Lo interesante es que no está atado a este servidor. Los servidores se declaran en un archivo de configuración y sus herramientas se fusionan en un único catálogo que se le ofrece al modelo; si dos servidores exponen una herramienta con el mismo nombre, el cliente falla de forma explícita en vez de elegir uno en silencio. Habla igual con un servidor local levantado como subproceso que con uno remoto por HTTP con token. El proveedor del modelo también está detrás de una interfaz, así que cambiarlo no toca la lógica del protocolo, y existe un proveedor de demostración que ejercita todo el flujo sin necesidad de una API key.',
+            en: 'The interesting part is that it is not tied to this server. Servers are declared in a configuration file and their tools are merged into a single catalog offered to the model; if two servers expose a tool with the same name, the client fails explicitly instead of silently picking one. It talks the same way to a local server spawned as a subprocess and to a remote one over HTTP with a token. The model provider also sits behind an interface, so swapping it does not touch the protocol logic, and a demo provider exercises the whole flow without needing an API key.',
           },
         },
         {
@@ -502,10 +489,10 @@ const featuredProjectData: FeaturedProjectData[] = [
     },
     thumb: {
       type: 'image',
-      src: mcpCliConsulta,
+      src: mcpDisponibilidad,
       alt: {
-        es: 'El cliente en la terminal: una sola pregunta encadena cuatro llamadas a herramientas del servidor',
-        en: 'The client in the terminal: a single question chains four calls to the server tools',
+        es: 'La Comanda, la interfaz web del cliente: responde cuántas hamburguesas se pueden preparar y muestra al lado el registro de mensajes MCP',
+        en: 'La Comanda, the web interface of the client: it answers how many burgers can be made and shows the MCP message log alongside',
       },
     },
   },

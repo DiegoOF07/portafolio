@@ -23,8 +23,9 @@ pnpm preview   # sirve el build
 ## Estructura
 
 ```
-build/            genera en/index.html, con las etiquetas de vista previa en inglés
+build/            genera el HTML de /en y de cada proyecto, con su vista previa para redes
 design/           fuentes SVG de las portadas para redes
+public/og/        portada de cada proyecto (1200×630)
 src/data/         proyectos, stack y secciones (textos en los dos idiomas)
 src/i18n/         textos de la interfaz y rutas por idioma
 src/lib/          lógica pura, sin Vue, cubierta por las pruebas
