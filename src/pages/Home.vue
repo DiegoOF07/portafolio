@@ -34,11 +34,6 @@ const copyEmail = async () => {
   }
 }
 
-// La pieza principal va grande; el resto, en una lista más ligera
-const leadProject = featuredProjects.find((p) => p.lead)
-const rowProjects = featuredProjects.filter((p) => !p.lead && !p.compact)
-const compactProjects = featuredProjects.filter((p) => p.compact)
-
 // La tarjeta que tiene la mira encima: su métrica cuenta desde cero
 const lockedSlug = ref<string | null>(null)
 
@@ -91,12 +86,8 @@ onBeforeUnmount(() => clearTimeout(copyTimer))
     <section id="proyectos" class="section">
       <h2 class="section-title">{{ m.sections.projects }}</h2>
       <TargetLock @lock="lockedSlug = $event">
-        <ProjectCard v-if="leadProject" :project="leadProject" :locked="lockedSlug === leadProject.slug" />
-        <div class="project-rows">
-          <ProjectCard v-for="p in rowProjects" :key="p.slug" :project="p" :locked="lockedSlug === p.slug" />
-        </div>
-        <div v-if="compactProjects.length" class="project-compact">
-          <ProjectCard v-for="p in compactProjects" :key="p.slug" :project="p" :locked="lockedSlug === p.slug" />
+        <div class="project-list">
+          <ProjectCard v-for="p in featuredProjects" :key="p.slug" :project="p" :locked="lockedSlug === p.slug" />
         </div>
       </TargetLock>
     </section>
@@ -295,19 +286,9 @@ onBeforeUnmount(() => clearTimeout(copyTimer))
 }
 
 /* Proyectos */
-.project-rows {
-  margin-top: var(--s-8);
-  border-top: 1px solid var(--line);
-}
-
-.project-compact {
+.project-list {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: var(--s-7);
-}
-
-.project-compact > * {
-  border-bottom: 1px solid var(--line);
+  gap: var(--s-8);
 }
 
 /* Stack: una fila por grupo, etiqueta a la izquierda */
@@ -497,10 +478,6 @@ onBeforeUnmount(() => clearTimeout(copyTimer))
 }
 
 @media (max-width: 700px) {
-  .project-compact {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
   /* La foto pasa arriba del texto */
   .hero {
     grid-template-columns: minmax(0, 1fr);

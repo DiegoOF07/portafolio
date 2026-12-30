@@ -1,5 +1,42 @@
-# Vue 3 + TypeScript + Vite
+# Portafolio de Diego Flores
 
-This template should help get you started developing with Vue 3 and TypeScript in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+Mi portafolio, bilingüe (español e inglés), con estética de terminal y HUD retro: un automapa como índice, una mira que enmarca los proyectos y una pantalla de resultados al final del recorrido.
 
-Learn more about the recommended Project Setup and IDE Support in the [Vue Docs TypeScript Guide](https://vuejs.org/guide/typescript/overview.html#project-setup).
+**En línea:** https://diego-o-flores-portfolio.netlify.app
+
+## Stack
+
+Vue 3 · TypeScript · Vite · vue-router · Swiper. Sin framework de CSS. Se publica en Netlify.
+
+## Desarrollo
+
+Requiere Node (versión en `.nvmrc`) y pnpm.
+
+```bash
+pnpm install
+pnpm dev       # servidor de desarrollo
+pnpm test      # pruebas con node --test
+pnpm build     # verificación de tipos y build de producción
+pnpm preview   # sirve el build
+```
+
+## Estructura
+
+```
+build/            genera en/index.html, con las etiquetas de vista previa en inglés
+design/           fuentes SVG de las portadas para redes
+src/data/         proyectos, stack y secciones (textos en los dos idiomas)
+src/i18n/         textos de la interfaz y rutas por idioma
+src/lib/          lógica pura, sin Vue, cubierta por las pruebas
+src/composables/  estado y eventos del navegador
+src/components/   tarjetas, automapa, mira, linterna, pantalla de resultados
+src/pages/        inicio y detalle de proyecto
+tests/            pruebas de la lógica, los metadatos y el contraste de color
+```
+
+## Decisiones
+
+- **El idioma sale de la URL**, no del navegador: `/` en español y `/en` en inglés.
+- **Un texto sin traducir no compila:** cada campo lleva `{ es, en }`.
+- **El contraste se prueba:** los tests leen los colores de `style.css` y exigen WCAG AA.
+- **El progreso de la visita se queda en el navegador** (`sessionStorage`); no se envía nada.

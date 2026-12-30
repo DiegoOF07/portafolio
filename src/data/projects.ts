@@ -33,6 +33,14 @@ import diskflowExplorerDark from '@/assets/img/diskflow-explorer-dark.webp'
 import diskflowExplorerLight from '@/assets/img/diskflow-explorer-light.webp'
 import diskflowHomeDark from '@/assets/img/diskflow-home-dark.webp'
 import diskflowHomeLight from '@/assets/img/diskflow-home-light.webp'
+import hannahArquitecturaEs from '@/assets/img/hannah-arquitectura.es.svg'
+import hannahArquitecturaEn from '@/assets/img/hannah-arquitectura.en.svg'
+import recomendadorPanel from '@/assets/img/recomendador-panel.webp'
+import incendioSimulador from '@/assets/img/incendio-simulador.webp'
+import alsCudaEs from '@/assets/img/als-cuda.es.svg'
+import alsCudaEn from '@/assets/img/als-cuda.en.svg'
+import optimizadorRutasEs from '@/assets/img/optimizador-rutas.es.svg'
+import optimizadorRutasEn from '@/assets/img/optimizador-rutas.en.svg'
 import graficasRust from '@/assets/img/graficas-rust.webp'
 import analizadorSintactico from '@/assets/img/analizador-sintactico.webp'
 
@@ -79,11 +87,13 @@ export interface FeaturedProject {
   status?: Localized
   // 6. links
   links: ProjectLinks
-  // Sin capturas reales no lleva imagen: se muestra como fila de texto
-  media?: MediaAsset
-  // Pieza principal de la sección: se muestra grande, con su captura.
+  // Imagen del proyecto: portada del detalle y miniatura de la tarjeta
+  media: MediaAsset
+  // Miniatura propia cuando media es un diagrama con texto muy pequeño para la tarjeta
+  thumb?: MediaAsset
+  // Pieza principal de la sección: miniatura más ancha y título más grande
   lead?: boolean
-  // Al final de la sección, en formato reducido
+  // Texto reducido: sin reto técnico ni estado
   compact?: boolean
   // Derivado (withDerivedDetail): solo si hay galería o secciones, para no enlazar a una página vacía
   hasDetail: boolean
@@ -115,151 +125,8 @@ const withDerivedDetail = (p: FeaturedProjectData): FeaturedProject => ({
 
 const featuredProjectData: FeaturedProjectData[] = [
   {
-    slug: 'dapa-logistica',
-    title: { es: 'Sistema administrativo de logística', en: 'Logistics management system' },
-    tagline: {
-      es: 'Plataforma para gestionar empleados, vehículos y cotizaciones de una empresa real de transporte.',
-      en: 'A platform to manage the employees, vehicles and price quotes of a real transportation company.',
-    },
-    context: {
-      es: 'Proyecto académico · en equipo · cliente real (transporte) · 1 año · Scrum/Jira',
-      en: 'Academic project · team · real client (transportation) · 1 year · Scrum/Jira',
-    },
-    kind: { es: 'Académico · en equipo · cliente real', en: 'Academic · team · real client' },
-    challenge: {
-      es: 'Diseñar un subsistema de formularios dinámicos, donde el administrador agrega, edita o elimina preguntas sin que un desarrollador toque el código, y esas respuestas generan automáticamente las cotizaciones.',
-      en: 'Designing a dynamic form subsystem where the administrator adds, edits or removes questions without a developer touching the code, and the answers automatically generate the price quotes.',
-    },
-    techs: [
-      { name: 'Go', icon: goLogo },
-      { name: 'Vue', icon: vueLogo },
-      { name: 'PostgreSQL', icon: postgresLogo },
-      { name: 'Docker', icon: dockerLogo },
-    ],
-    status: {
-      es: 'Estuvo desplegado en AWS mientras la empresa lo usó; se dio de baja cuando dejó de usarlo.',
-      en: 'It ran on AWS while the company used it and was taken down once they stopped.',
-    },
-    links: {
-      repos: [
-        { label: { es: 'Repo frontend', en: 'Frontend repo' }, url: 'https://github.com/JuanDsm04/dapa-frontend' },
-        { label: { es: 'Repo backend', en: 'Backend repo' }, url: 'https://github.com/vicperezch/dapa-backend' },
-      ],
-    },
-    media: {
-      type: 'image',
-      src: logisticaCotizaciones,
-      alt: {
-        es: 'Módulo de cotizaciones: solicitudes pendientes y las respuestas del formulario de un cliente',
-        en: "Quotes module: pending requests and a client's form answers",
-      },
-    },
-    lead: true,
-    detail: {
-      gallery: [
-        {
-          type: 'image',
-          src: logisticaLanding,
-          alt: {
-            es: 'Sitio público de la empresa, con el acceso al formulario de cotización',
-            en: "The company's public website, with the entry point to the quote form",
-          },
-        },
-        {
-          type: 'image',
-          src: logisticaCotizaciones,
-          alt: { es: 'Cotizaciones de los clientes', en: 'Client quotes' },
-        },
-        {
-          type: 'image',
-          src: logisticaVehiculos,
-          alt: { es: 'Módulo de gestión de vehículos', en: 'Vehicle management module' },
-        },
-        {
-          type: 'image',
-          src: logisticaFormulario,
-          alt: { es: 'Formulario para los clientes', en: 'The form clients fill in' },
-        },
-        {
-          type: 'image',
-          src: logisticaFormCreacion,
-          alt: { es: 'Módulo para la gestión del formulario', en: 'Form management module' },
-        },
-        {
-          type: 'image',
-          src: logisticaFinancial,
-          alt: { es: 'Dashboard general con KPIs y alertas', en: 'Main dashboard with KPIs and alerts' },
-        },
-      ],
-      stats: [
-        { value: { es: '~1 año', en: '~1 year' }, label: { es: 'de desarrollo en equipo', en: 'of team development' } },
-        { value: '5', label: { es: 'módulos de gestión', en: 'management modules' } },
-        { value: 'Scrum', label: { es: 'con sprints en Jira', en: 'with sprints in Jira' } },
-      ],
-      sections: [
-        {
-          heading: { es: 'Qué problema resuelve', en: 'The problem it solves' },
-          body: {
-            es: 'Una empresa de transporte real necesitaba administrar su operación en un solo lugar. El sistema cubre la gestión de vehículos, conductores, cotizaciones, pedidos y mantenimiento preventivo, con control de acceso por roles. Un dashboard centralizado muestra KPIs operativos, alertas de mantenimiento y métricas de eficiencia de la flota.',
-            en: 'A real transportation company needed to run its operation from a single place. The system covers vehicles, drivers, quotes, orders and preventive maintenance, with role-based access control. A central dashboard shows operational KPIs, maintenance alerts and fleet efficiency metrics.',
-          },
-        },
-        {
-          heading: { es: 'Arquitectura', en: 'Architecture' },
-          body: {
-            es: 'Un backend en Go y un frontend en Vue, con PostgreSQL como base de datos principal. Todo se orquesta con Docker para que el entorno sea el mismo en cada máquina del equipo y en el despliegue, que se hizo en AWS.',
-            en: 'A Go backend and a Vue frontend, with PostgreSQL as the main database. Everything is orchestrated with Docker so the environment is the same on every team member\'s machine and in the deployment, which ran on AWS.',
-          },
-        },
-        {
-          heading: { es: 'El cotizador dinámico', en: 'The dynamic quoting system' },
-          body: {
-            es: 'Es el componente más innovador: un subsistema donde el administrador puede crear, editar o eliminar preguntas del formulario de cotización sin tocar código. Las respuestas de los clientes generan automáticamente cotizaciones para que el administrador las revise y decida qué hacer con cada una.',
-            en: 'This is the most innovative piece: a subsystem where the administrator can create, edit or remove questions on the quote form without touching code. Client answers automatically generate quotes for the administrator to review and decide on.',
-          },
-        },
-        {
-          heading: { es: 'Cómo se trabajó', en: 'How we worked' },
-          body: {
-            es: 'Lo desarrollamos en equipo durante aproximadamente un año, con Scrum y Jira para organizar los sprints, y en contacto con el cliente para validar los requerimientos a lo largo del proyecto.',
-            en: 'We built it as a team over roughly one year, using Scrum with Jira to organize the sprints, and stayed in touch with the client to validate requirements throughout the project.',
-          },
-        },
-      ],
-    },
-  },
-  {
-    slug: 'fundacion-hannah',
-    title: { es: 'Sistema de gestión para Fundación Hannah', en: 'Management system for Fundación Hannah' },
-    tagline: {
-      es: 'Plataforma web para una ONG real con control de pacientes, donaciones, eventos y voluntarios, además de un sitio público para dar visibilidad a la fundación.',
-      en: 'A web platform for a real non-profit to manage patients, donations, events and volunteers, plus a public website to give the foundation visibility.',
-    },
-    context: {
-      es: 'Proyecto académico · en equipo · cliente real (ONG) · en curso · mi rol: backend',
-      en: 'Academic project · team · real client (non-profit) · ongoing · my role: backend',
-    },
-    kind: { es: 'Académico · en equipo · cliente real', en: 'Academic · team · real client' },
-    challenge: {
-      es: 'Desarrollar en equipo el sistema completo a partir de las especificaciones de la fundación, siguiendo fases formales de ingeniería de software y con roles separados: yo me encargué del backend. El reto es centralizar pacientes, donaciones, eventos y voluntarios en una sola plataforma que el personal no técnico pueda usar sin ayuda.',
-      en: "Building the whole system as a team from the foundation's specifications, following formal software engineering phases with separate roles: I was responsible for the backend. The challenge is bringing patients, donations, events and volunteers together in a single platform that non-technical staff can use on their own.",
-    },
-    techs: [
-      { name: 'Go', icon: goLogo },
-      { name: 'Vue', icon: vueLogo },
-      { name: 'Supabase', icon: supabaseLogo },
-    ],
-    status: { es: 'En desarrollo activo.', en: 'In active development.' },
-    links: {
-      privacyNote: {
-        es: 'El repositorio y el sistema interno son privados por confidencialidad del cliente. El sitio público se enlazará cuando esté en línea.',
-        en: "The repository and the internal system are private to protect the client's confidentiality. The public website will be linked once it is live.",
-      },
-      // TODO: demo pública cuando el sitio público esté en línea
-    },
-  },
-  {
     slug: 'diskflow',
+    lead: true,
     title: { es: 'DiskFlow, auditor visual de almacenamiento', en: 'DiskFlow, a visual storage auditor' },
     tagline: {
       es: 'Aplicación de escritorio que muestra en qué se va el espacio de un workspace de desarrollo (proyectos, dependencias, artefactos de build) mediante un treemap y una tabla sincronizados, sin modificar nunca tus archivos.',
@@ -358,8 +225,8 @@ const featuredProjectData: FeaturedProjectData[] = [
         {
           heading: { es: 'Diseño', en: 'Design' },
           body: {
-            es: 'La v0.3 le dio a DiskFlow una identidad propia a partir de una idea: el disco es un territorio y el treemap, su mapa. Las carpetas se pintan como bosque, los archivos como arena y las entradas pequeñas agrupadas en «Otros» como terreno rayado, igual que las zonas mixtas de un mapa. Esos colores de uso del suelo quedan reservados para las categorías del auditor de proyectos. El ícono son tres curvas de nivel que dibujan una D.\n\nLa tipografía es IBM Plex Sans, elegida porque distingue I, l y 1 en nombres de archivo, con su versión condensada para que quepa más de un nombre en cada celda. Los temas claro y oscuro siguen a Windows, y el diseño se adapta con container queries: la tabla oculta sus columnas secundarias según el espacio que tiene ella, no según el ancho de la ventana.\n\nLa accesibilidad se verificó midiendo: un script calcula el contraste WCAG de 30 pares de colores en cada tema (4,5:1 para texto, 3:1 para gráficos y bordes de controles), y los menús siguen el patrón de WAI-ARIA, con flechas, Inicio, Fin y retorno del foco.',
-            en: 'v0.3 gave DiskFlow its own identity, built on one idea: the disk is a territory and the treemap is its map. Folders are painted as forest, files as sand, and small entries grouped into "Others" as hatched ground, like the mixed zones on a map. Those land-use colors are reserved for the categories of the project auditor. The icon is three contour lines that draw a D.\n\nThe typeface is IBM Plex Sans, chosen because it tells I, l and 1 apart in file names, with its condensed cut so more of a name fits in each cell. The light and dark themes follow Windows, and the layout adapts with container queries: the table hides its secondary columns based on the space it has, not on the window width.\n\nAccessibility was checked by measuring: a script computes the WCAG contrast of 30 color pairs in each theme (4.5:1 for text, 3:1 for graphics and control borders), and the menus follow the WAI-ARIA pattern, with arrow keys, Home, End and focus return.',
+            es: 'La v0.3 le dio a DiskFlow una identidad propia a partir de una idea: el disco es un territorio y el treemap, su mapa. Las carpetas se pintan como bosque, los archivos como arena y las entradas pequeñas agrupadas en «Otros» como terreno rayado, igual que las zonas mixtas de un mapa. El ícono son tres curvas de nivel que dibujan una D.\n\nLa tipografía es IBM Plex Sans, elegida porque distingue I, l y 1 en nombres de archivo, con su versión condensada para que quepa más de un nombre en cada celda. Los temas claro y oscuro siguen a Windows, y el diseño se adapta con container queries: la tabla oculta sus columnas secundarias según el espacio que tiene ella, no según el ancho de la ventana.\n\nLa accesibilidad se verificó midiendo: un script calcula el contraste WCAG de 30 pares de colores en cada tema (4,5:1 para texto, 3:1 para gráficos y bordes de controles), y los menús siguen el patrón de WAI-ARIA, con flechas, Inicio, Fin y retorno del foco.',
+            en: 'v0.3 gave DiskFlow its own identity, built on one idea: the disk is a territory and the treemap is its map. Folders are painted as forest, files as sand, and small entries grouped into "Others" as hatched ground, like the mixed zones on a map. The icon is three contour lines that draw a D.\n\nThe typeface is IBM Plex Sans, chosen because it tells I, l and 1 apart in file names, with its condensed cut so more of a name fits in each cell. The light and dark themes follow Windows, and the layout adapts with container queries: the table hides its secondary columns based on the space it has, not on the window width.\n\nAccessibility was checked by measuring: a script computes the WCAG contrast of 30 color pairs in each theme (4.5:1 for text, 3:1 for graphics and control borders), and the menus follow the WAI-ARIA pattern, with arrow keys, Home, End and focus return.',
           },
         },
         {
@@ -379,13 +246,126 @@ const featuredProjectData: FeaturedProjectData[] = [
         {
           heading: { es: 'Limitaciones y roadmap', en: 'Limitations and roadmap' },
           body: {
-            es: 'Por ahora solo funciona en Windows 10/11 x64, y analiza una carpeta a la vez. Los hard links se cuentan una vez por enlace, así que carpetas como C:\\Windows\\WinSxS pueden parecer más grandes de lo que ocupan. Los binarios todavía no están firmados, por lo que SmartScreen muestra una advertencia la primera vez.\n\nLa v0.4 será el auditor de proyectos: detectar proyectos (Node, Go, Python, Rust…), clasificar el espacio en categorías como dependencias y artefactos de build, y editar exclusiones. Más adelante: historial de escaneos y comparaciones, exportación a JSON/CSV e instalador firmado.',
-            en: 'For now it only runs on Windows 10/11 x64, and it scans one folder at a time. Hard links are counted once per link, so folders such as C:\\Windows\\WinSxS can look bigger than they are. The binaries are not code-signed yet, so SmartScreen shows a warning on first run.\n\nv0.4 will be the project auditor: detect projects (Node, Go, Python, Rust…), classify space into categories such as dependencies and build artifacts, and edit exclusions. Later: scan history and comparisons, export to JSON/CSV and a signed installer.',
+            es: 'Por ahora solo funciona en Windows 10/11 x64, y analiza una carpeta a la vez. Los hard links se cuentan una vez por enlace, así que carpetas como C:\\Windows\\WinSxS pueden parecer más grandes de lo que ocupan. Los binarios todavía no están firmados, por lo que SmartScreen muestra una advertencia la primera vez.\n\nLa v0.4 responderá «¿y ahora qué hago?» frente a lo que más pesa: una ficha explicará qué es cada elemento, si se puede regenerar, qué tipo de acción existe y en qué señales se basa DiskFlow para decirlo. También reconocerá las carpetas generadas dentro de los proyectos. Más adelante: historial de escaneos y comparaciones, exportación a JSON/CSV e instalador firmado.',
+            en: 'For now it only runs on Windows 10/11 x64, and it scans one folder at a time. Hard links are counted once per link, so folders such as C:\\Windows\\WinSxS can look bigger than they are. The binaries are not code-signed yet, so SmartScreen shows a warning on first run.\n\nv0.4 will answer "now what?" for whatever takes the most space: a details panel will explain what each item is, whether it can be regenerated, what kind of action exists and which signals DiskFlow bases that on. It will also recognize generated folders inside projects. Later: scan history and comparisons, export to JSON/CSV and a signed installer.',
           },
         },
       ],
     },
     // TODO: video del treemap y la tabla (MP4/WebM en loop) en la galería
+  },
+  {
+    slug: 'dapa-logistica',
+    title: { es: 'Sistema administrativo de logística', en: 'Logistics management system' },
+    tagline: {
+      es: 'Plataforma para gestionar empleados, vehículos y cotizaciones de una empresa real de transporte.',
+      en: 'A platform to manage the employees, vehicles and price quotes of a real transportation company.',
+    },
+    context: {
+      es: 'Proyecto académico · en equipo · cliente real (transporte) · 1 año · Scrum/Jira',
+      en: 'Academic project · team · real client (transportation) · 1 year · Scrum/Jira',
+    },
+    kind: { es: 'Académico · en equipo · cliente real', en: 'Academic · team · real client' },
+    challenge: {
+      es: 'Diseñar un subsistema de formularios dinámicos, donde el administrador agrega, edita o elimina preguntas sin que un desarrollador toque el código, y esas respuestas generan automáticamente las cotizaciones.',
+      en: 'Designing a dynamic form subsystem where the administrator adds, edits or removes questions without a developer touching the code, and the answers automatically generate the price quotes.',
+    },
+    techs: [
+      { name: 'Go', icon: goLogo },
+      { name: 'Vue', icon: vueLogo },
+      { name: 'PostgreSQL', icon: postgresLogo },
+      { name: 'Docker', icon: dockerLogo },
+    ],
+    status: {
+      es: 'Estuvo desplegado en AWS mientras la empresa lo usó; se dio de baja cuando dejó de usarlo.',
+      en: 'It ran on AWS while the company used it and was taken down once they stopped.',
+    },
+    links: {
+      repos: [
+        { label: { es: 'Repo frontend', en: 'Frontend repo' }, url: 'https://github.com/JuanDsm04/dapa-frontend' },
+        { label: { es: 'Repo backend', en: 'Backend repo' }, url: 'https://github.com/vicperezch/dapa-backend' },
+      ],
+    },
+    media: {
+      type: 'image',
+      src: logisticaCotizaciones,
+      alt: {
+        es: 'Módulo de cotizaciones: solicitudes pendientes y las respuestas del formulario de un cliente',
+        en: "Quotes module: pending requests and a client's form answers",
+      },
+    },
+    detail: {
+      gallery: [
+        {
+          type: 'image',
+          src: logisticaLanding,
+          alt: {
+            es: 'Sitio público de la empresa, con el acceso al formulario de cotización',
+            en: "The company's public website, with the entry point to the quote form",
+          },
+        },
+        {
+          type: 'image',
+          src: logisticaCotizaciones,
+          alt: { es: 'Cotizaciones de los clientes', en: 'Client quotes' },
+        },
+        {
+          type: 'image',
+          src: logisticaVehiculos,
+          alt: { es: 'Módulo de gestión de vehículos', en: 'Vehicle management module' },
+        },
+        {
+          type: 'image',
+          src: logisticaFormulario,
+          alt: { es: 'Formulario para los clientes', en: 'The form clients fill in' },
+        },
+        {
+          type: 'image',
+          src: logisticaFormCreacion,
+          alt: { es: 'Módulo para la gestión del formulario', en: 'Form management module' },
+        },
+        {
+          type: 'image',
+          src: logisticaFinancial,
+          alt: { es: 'Dashboard general con KPIs y alertas', en: 'Main dashboard with KPIs and alerts' },
+        },
+      ],
+      stats: [
+        { value: { es: '~1 año', en: '~1 year' }, label: { es: 'de desarrollo en equipo', en: 'of team development' } },
+        { value: '5', label: { es: 'módulos de gestión', en: 'management modules' } },
+        { value: 'Scrum', label: { es: 'con sprints en Jira', en: 'with sprints in Jira' } },
+      ],
+      sections: [
+        {
+          heading: { es: 'Qué problema resuelve', en: 'The problem it solves' },
+          body: {
+            es: 'Una empresa de transporte real necesitaba administrar su operación en un solo lugar. El sistema cubre la gestión de vehículos, conductores, cotizaciones, pedidos y mantenimiento preventivo, con control de acceso por roles. Un dashboard centralizado muestra KPIs operativos, alertas de mantenimiento y métricas de eficiencia de la flota.',
+            en: 'A real transportation company needed to run its operation from a single place. The system covers vehicles, drivers, quotes, orders and preventive maintenance, with role-based access control. A central dashboard shows operational KPIs, maintenance alerts and fleet efficiency metrics.',
+          },
+        },
+        {
+          heading: { es: 'Arquitectura', en: 'Architecture' },
+          body: {
+            es: 'Un backend en Go y un frontend en Vue, con PostgreSQL como base de datos principal. Todo se orquesta con Docker para que el entorno sea el mismo en cada máquina del equipo y en el despliegue, que se hizo en AWS.',
+            en: 'A Go backend and a Vue frontend, with PostgreSQL as the main database. Everything is orchestrated with Docker so the environment is the same on every team member\'s machine and in the deployment, which ran on AWS.',
+          },
+        },
+        {
+          heading: { es: 'El cotizador dinámico', en: 'The dynamic quoting system' },
+          body: {
+            es: 'Es el componente más innovador: un subsistema donde el administrador puede crear, editar o eliminar preguntas del formulario de cotización sin tocar código. Las respuestas de los clientes generan automáticamente cotizaciones para que el administrador las revise y decida qué hacer con cada una.',
+            en: 'This is the most innovative piece: a subsystem where the administrator can create, edit or remove questions on the quote form without touching code. Client answers automatically generate quotes for the administrator to review and decide on.',
+          },
+        },
+        {
+          heading: { es: 'Cómo se trabajó', en: 'How we worked' },
+          body: {
+            es: 'Lo desarrollamos en equipo durante aproximadamente un año, con Scrum y Jira para organizar los sprints, y en contacto con el cliente para validar los requerimientos a lo largo del proyecto.',
+            en: 'We built it as a team over roughly one year, using Scrum with Jira to organize the sprints, and stayed in touch with the client to validate requirements throughout the project.',
+          },
+        },
+      ],
+    },
   },
   {
     slug: 'mcp-desde-cero',
@@ -520,6 +500,52 @@ const featuredProjectData: FeaturedProjectData[] = [
         },
       ],
     },
+    thumb: {
+      type: 'image',
+      src: mcpCliConsulta,
+      alt: {
+        es: 'El cliente en la terminal: una sola pregunta encadena cuatro llamadas a herramientas del servidor',
+        en: 'The client in the terminal: a single question chains four calls to the server tools',
+      },
+    },
+  },
+  {
+    slug: 'fundacion-hannah',
+    title: { es: 'Sistema de gestión para Fundación Hannah', en: 'Management system for Fundación Hannah' },
+    tagline: {
+      es: 'Plataforma web para una ONG real con control de pacientes, donaciones, eventos y voluntarios, además de un sitio público para dar visibilidad a la fundación.',
+      en: 'A web platform for a real non-profit to manage patients, donations, events and volunteers, plus a public website to give the foundation visibility.',
+    },
+    context: {
+      es: 'Proyecto académico · en equipo · cliente real (ONG) · en curso · mi rol: backend',
+      en: 'Academic project · team · real client (non-profit) · ongoing · my role: backend',
+    },
+    kind: { es: 'Académico · en equipo · cliente real', en: 'Academic · team · real client' },
+    challenge: {
+      es: 'Desarrollar en equipo el sistema completo a partir de las especificaciones de la fundación, siguiendo fases formales de ingeniería de software y con roles separados: yo me encargué del backend. El reto es centralizar pacientes, donaciones, eventos y voluntarios en una sola plataforma que el personal no técnico pueda usar sin ayuda.',
+      en: "Building the whole system as a team from the foundation's specifications, following formal software engineering phases with separate roles: I was responsible for the backend. The challenge is bringing patients, donations, events and volunteers together in a single platform that non-technical staff can use on their own.",
+    },
+    techs: [
+      { name: 'Go', icon: goLogo },
+      { name: 'Vue', icon: vueLogo },
+      { name: 'Supabase', icon: supabaseLogo },
+    ],
+    status: { es: 'En desarrollo activo.', en: 'In active development.' },
+    links: {
+      privacyNote: {
+        es: 'El repositorio y el sistema interno son privados por confidencialidad del cliente. El sitio público se enlazará cuando esté en línea.',
+        en: "The repository and the internal system are private to protect the client's confidentiality. The public website will be linked once it is live.",
+      },
+      // TODO: demo pública cuando el sitio público esté en línea
+    },
+    media: {
+      type: 'diagram',
+      src: { es: hannahArquitecturaEs, en: hannahArquitecturaEn },
+      alt: {
+        es: 'Diagrama: el sitio público y el panel interno en Vue consumen una API en Go con pacientes, donaciones, eventos y voluntarios, que usa Supabase para la base de datos, la autenticación y los archivos',
+        en: 'Diagram: the public website and the internal dashboard in Vue use a Go API covering patients, donations, events and volunteers, which relies on Supabase for the database, authentication and storage',
+      },
+    },
   },
   {
     slug: 'recomendador-peliculas',
@@ -548,13 +574,80 @@ const featuredProjectData: FeaturedProjectData[] = [
       repos: [
         {
           label: { es: 'Repo frontend', en: 'Frontend repo' },
-          url: 'https://github.com/DiegoOF07/db2-project2-frontend',
+          url: 'https://github.com/DiegoOF07/movie-recommender-web',
         },
         {
           label: { es: 'Repo backend', en: 'Backend repo' },
-          url: 'https://github.com/DiegoOF07/db2-project2-backend',
+          url: 'https://github.com/DiegoOF07/movie-recommender-api',
         },
       ],
+    },
+    media: {
+      type: 'image',
+      src: recomendadorPanel,
+      alt: {
+        es: 'Panel de usuario del recomendador: películas sugeridas por filtrado colaborativo, con pestañas para las otras estrategias y la lista de usuarios seguidos',
+        en: 'The recommender user dashboard: movies suggested by collaborative filtering, with tabs for the other strategies and the list of followed users',
+      },
+    },
+  },
+  {
+    slug: 'simulador-incendio',
+    compact: true,
+    title: { es: 'Simulador de incendio forestal', en: 'Wildfire simulator' },
+    tagline: {
+      es: 'Simulador web que resuelve ecuaciones diferenciales sobre una malla 2D, con viento, pendiente y humedad, y muestra el avance del fuego en 3D en el navegador. Yo hice la integración: API, WebSocket con protocolo binario, base del frontend y experimentos automáticos.',
+      en: 'A web simulator that solves differential equations on a 2D grid, with wind, slope and moisture, and shows the fire spreading in 3D in the browser. I built the integration: API, WebSocket with a binary protocol, frontend core and automated experiments.',
+    },
+    context: { es: 'Proyecto académico · en equipo · noviembre 2026', en: 'Academic project · team · November 2026' },
+    kind: { es: 'Académico · en equipo', en: 'Academic · team' },
+    challenge: {
+      es: 'Llevar cada cuadro de la simulación del solver en Python al navegador sin bloquear la interfaz.',
+      en: 'Getting every simulation frame from the Python solver to the browser without blocking the interface.',
+    },
+    techs: [
+      { name: 'Python', icon: pythonLogo },
+      { name: 'FastAPI' },
+      { name: 'TypeScript', icon: tsLogo },
+      { name: 'Three.js' },
+    ],
+    links: {
+      repos: [{ label: { es: 'Repositorio', en: 'Repository' }, url: 'https://github.com/DiegoOF07/wildfire-simulator' }],
+    },
+    media: {
+      type: 'image',
+      src: incendioSimulador,
+      alt: {
+        es: 'El simulador en el navegador: un terreno boscoso en 3D con el frente de fuego avanzando, el panel de parámetros y las gráficas en vivo',
+        en: 'The simulator in the browser: a 3D wooded terrain with the fire front advancing, the parameter panel and the live charts',
+      },
+    },
+  },
+  {
+    slug: 'als-cuda',
+    compact: true,
+    title: { es: 'Recomendador ALS en CUDA', en: 'ALS recommender on CUDA' },
+    tagline: {
+      es: 'Filtrado colaborativo sobre 32 millones de calificaciones, con el mismo algoritmo en CPU y GPU para medir la diferencia. El top-10 usa un kernel CUDA propio y es 47 veces más rápido que en CPU; de punta a punta, 4,6 veces. Yo escribí el código y el benchmark.',
+      en: 'Collaborative filtering over 32 million ratings, with the same algorithm on CPU and GPU to measure the difference. The top-10 step uses a custom CUDA kernel and runs 47 times faster than on CPU; end to end, 4.6 times. I wrote the code and the benchmark.',
+    },
+    context: { es: 'Laboratorio académico · en equipo · noviembre 2026', en: 'Academic lab · team · November 2026' },
+    kind: { es: 'Académico · en equipo', en: 'Academic · team' },
+    challenge: {
+      es: 'Calcular el top-10 de 200 mil usuarios en una GPU de 6 GB sin quedarse sin memoria.',
+      en: 'Computing the top 10 for 200 thousand users on a 6 GB GPU without running out of memory.',
+    },
+    techs: [{ name: 'Python', icon: pythonLogo }, { name: 'CUDA' }, { name: 'CuPy' }],
+    links: {
+      repos: [{ label: { es: 'Repositorio', en: 'Repository' }, url: 'https://github.com/DiegoOF07/cuda-als-recommender' }],
+    },
+    media: {
+      type: 'diagram',
+      src: { es: alsCudaEs, en: alsCudaEn },
+      alt: {
+        es: 'Gráfica de tiempos en CPU y GPU: el top-10 baja de 129 a 2,8 segundos, ALS de 257 a 73 y el proceso completo de 396 a 86',
+        en: 'Chart of CPU and GPU times: the top-10 step drops from 129 to 2.8 seconds, ALS from 257 to 73 and the whole process from 396 to 86',
+      },
     },
   },
   {
@@ -589,6 +682,14 @@ const featuredProjectData: FeaturedProjectData[] = [
         },
       ],
     },
+    media: {
+      type: 'diagram',
+      src: { es: optimizadorRutasEs, en: optimizadorRutasEn },
+      alt: {
+        es: 'Esquema ilustrativo: un recorrido cerrado que une 15 destinos dentro de un radio de 100 km',
+        en: 'Illustrative diagram: a closed route joining 15 destinations within a 100 km radius',
+      },
+    },
   },
 ]
 
@@ -618,7 +719,7 @@ export const experimentProjects: ExperimentProject[] = [
       },
     },
     links: {
-      repos: [{ label: { es: 'Repo', en: 'Repo' }, url: 'https://github.com/DiegoOF07/generador-sintactico' }],
+      repos: [{ label: { es: 'Repo', en: 'Repo' }, url: 'https://github.com/DiegoOF07/lexer-parser-generator' }],
     },
   },
   {
@@ -645,17 +746,17 @@ export const experimentProjects: ExperimentProject[] = [
     parts: [
       {
         name: { es: 'Raycaster', en: 'Raycaster' },
-        repo: 'https://github.com/DiegoOF07/project1-graphics',
+        repo: 'https://github.com/DiegoOF07/rust-raycaster',
         video: 'https://www.youtube.com/watch?v=8QwW1_mKImg',
       },
       {
         name: { es: 'Raytracer', en: 'Raytracer' },
-        repo: 'https://github.com/DiegoOF07/project2-graphics',
+        repo: 'https://github.com/DiegoOF07/rust-voxel-raytracer',
         video: 'https://youtu.be/k_zkKDIqTmM',
       },
       {
         name: { es: 'Sistema solar', en: 'Solar system' },
-        repo: 'https://github.com/DiegoOF07/project3-graphics',
+        repo: 'https://github.com/DiegoOF07/rust-solar-system',
         video: 'https://www.youtube.com/watch?v=KpaX5xlLnqM',
       },
     ],
@@ -683,7 +784,7 @@ export const experimentProjects: ExperimentProject[] = [
     },
     links: {
       demo: 'https://invitado-especial-game.netlify.app/',
-      repos: [{ label: { es: 'Repo', en: 'Repo' }, url: 'https://github.com/DiegoOF07/ggj-2026' }],
+      repos: [{ label: { es: 'Repo', en: 'Repo' }, url: 'https://github.com/DiegoOF07/invitado-especial-ggj' }],
     },
   },
 ]

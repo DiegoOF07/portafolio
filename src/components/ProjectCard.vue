@@ -18,7 +18,7 @@ const props = defineProps<{
 const { locale, m, t, src } = useLocale()
 const mainStat = computed(() => props.project.detail?.stats?.[0])
 
-const variant = computed(() => (props.project.lead ? 'lead' : props.project.compact ? 'compact' : 'row'))
+const thumb = computed(() => props.project.thumb ?? props.project.media)
 
 // Cuenta como vista con la mitad de la tarjeta en pantalla, o la mitad de la pantalla si la tarjeta es muy alta
 const { markProject } = useVisitProgress()
@@ -41,10 +41,9 @@ onUnmounted(() => observer?.disconnect())
 </script>
 
 <template>
-  <!-- La pieza principal lleva captura grande; el resto son filas de texto -->
-  <article ref="root" :class="['project', `project--${variant}`]" :data-target="project.slug">
-    <div v-if="project.lead && project.media" class="project-media">
-      <MediaSlot :media="project.media" aspect="4/3" focus="left top" />
+  <article ref="root" :class="['project', { 'project--lead': project.lead }]" :data-target="project.slug">
+    <div class="project-media">
+      <MediaSlot :media="thumb" focus="left top" />
     </div>
 
     <header class="project-head">
@@ -59,7 +58,7 @@ onUnmounted(() => observer?.disconnect())
 
     <div class="project-body">
       <p class="project-tagline">{{ t(project.tagline) }}</p>
-      <p v-if="variant !== 'compact'" class="project-challenge">
+      <p v-if="!project.compact" class="project-challenge">
         <span class="label">{{ m.project.challenge }}</span>
         {{ t(project.challenge) }}
       </p>
@@ -68,7 +67,7 @@ onUnmounted(() => observer?.disconnect())
         <TechBadge v-for="(tech, idx) in project.techs" :key="idx" :name="tech.name" :icon="tech.icon" />
       </div>
 
-      <p v-if="project.status && variant !== 'compact'" class="project-status">{{ t(project.status) }}</p>
+      <p v-if="project.status && !project.compact" class="project-status">{{ t(project.status) }}</p>
 
       <footer class="project-links">
         <RouterLink v-if="project.hasDetail" :to="projectRoute(locale, project.slug)" class="btn-primary">
@@ -181,10 +180,10 @@ h3 {
   color: var(--text-dim);
 }
 
-/* Pieza principal: captura a la izquierda, contenido a la derecha */
-.project--lead {
+/* Miniatura a la izquierda, contenido a la derecha */
+.project {
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   grid-template-areas:
     'media head'
     'media body';
@@ -193,7 +192,7 @@ h3 {
   row-gap: var(--s-4);
 }
 
-.project--lead .project-media {
+.project-media {
   grid-area: media;
   align-self: start;
   overflow: hidden;
@@ -201,50 +200,29 @@ h3 {
   border-radius: var(--r-surface);
 }
 
-.project--lead .project-head {
+.project-head {
   grid-area: head;
 }
 
-.project--lead .project-body {
+.project-body {
   grid-area: body;
+}
+
+h3 {
+  font-size: var(--step-2);
+}
+
+/* Pieza principal: más ancha y con el título más grande */
+.project--lead {
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
 }
 
 .project--lead h3 {
   font-size: var(--step-4);
 }
 
-/* Resto: filas ligeras, con el mismo lenguaje que la tabla del stack */
-.project--row {
-  display: grid;
-  grid-template-columns: 18rem minmax(0, 1fr);
-  gap: var(--s-6);
-  padding-block: var(--s-7);
-  border-bottom: 1px solid var(--line);
-}
-
-.project--row h3 {
-  font-size: var(--step-2);
-}
-
-/* Proyectos secundarios: sin reto técnico ni estado */
-.project--compact {
-  padding-block: var(--s-6);
-}
-
-.project--compact h3 {
-  font-size: var(--step-1);
-}
-
-.project--compact .project-tagline {
-  margin-top: var(--s-3);
-  font-size: var(--step-0);
-}
-
-.project--compact .techs {
-  margin-bottom: var(--s-4);
-}
-
 @media (max-width: 900px) {
+  .project,
   .project--lead {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
@@ -252,14 +230,6 @@ h3 {
       'head'
       'body';
     grid-template-rows: auto;
-  }
-}
-
-@media (max-width: 700px) {
-  .project--row {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--s-4);
-    padding-block: var(--s-6);
   }
 }
 </style>
