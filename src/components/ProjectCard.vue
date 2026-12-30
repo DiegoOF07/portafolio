@@ -58,17 +58,11 @@ onUnmounted(() => observer?.disconnect())
     </header>
 
     <div class="project-body">
-      <p class="project-tagline">{{ t(project.tagline) }}</p>
-      <p v-if="!project.compact" class="project-challenge">
-        <span class="label">{{ m.project.challenge }}</span>
-        {{ t(project.challenge) }}
-      </p>
+      <p class="project-summary">{{ t(project.summary) }}</p>
 
       <div class="techs">
         <TechBadge v-for="(tech, idx) in project.techs" :key="idx" :name="tech.name" :icon="tech.icon" />
       </div>
-
-      <p v-if="project.status && !project.compact" class="project-status">{{ t(project.status) }}</p>
 
       <footer class="project-links">
         <RouterLink v-if="project.hasDetail" :to="projectRoute(locale, project.slug)" class="btn-primary">
@@ -134,22 +128,8 @@ h3 {
   color: var(--text-dim);
 }
 
-.project-tagline {
-  margin: 0 0 var(--s-4);
-  font-size: var(--step-1);
-}
-
-.project-challenge {
-  max-width: 62ch;
+.project-summary {
   margin: 0 0 var(--s-5);
-}
-
-.label {
-  display: block;
-  margin-bottom: var(--s-1);
-  font-size: var(--step--1);
-  font-weight: 600;
-  color: var(--text-dim);
 }
 
 .techs {
@@ -157,12 +137,6 @@ h3 {
   flex-wrap: wrap;
   gap: var(--s-2);
   margin-bottom: var(--s-5);
-}
-
-.project-status {
-  margin: 0 0 var(--s-5);
-  font-size: var(--step--1);
-  color: var(--text-dim);
 }
 
 .project-links {

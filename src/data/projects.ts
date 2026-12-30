@@ -19,12 +19,16 @@ import raylibLogo from '@/assets/logos/raylib.svg'
 import dockerLogo from '@/assets/logos/docker.svg'
 import sqliteLogo from '@/assets/logos/sqlite.svg'
 
-import logisticaLanding from '@/assets/img/01_dapa-landing.webp'
-import logisticaCotizaciones from '@/assets/img/05_dapa-quotes.png'
-import logisticaVehiculos from '@/assets/img/04_dapa-vehicle.png'
-import logisticaFormCreacion from '@/assets/img/03_dapa-form.png'
-import logisticaFormulario from '@/assets/img/02_dapa-form.png'
-import logisticaFinancial from '@/assets/img/06_dapa-financial.png'
+import logisticaCotizaciones from '@/assets/img/logistica-cotizaciones.webp'
+import logisticaFormulario from '@/assets/img/logistica-formulario.webp'
+import logisticaMovil from '@/assets/img/logistica-movil.webp'
+import logisticaAsignacion from '@/assets/img/logistica-asignacion.webp'
+import logisticaProgreso from '@/assets/img/logistica-progreso.webp'
+import logisticaVehiculos from '@/assets/img/logistica-vehiculos.webp'
+import logisticaFinanciero from '@/assets/img/logistica-financiero.webp'
+import logisticaDesempeno from '@/assets/img/logistica-desempeno.webp'
+import logisticaHistorial from '@/assets/img/logistica-historial.webp'
+import logisticaInicio from '@/assets/img/logistica-inicio.webp'
 import invitadoEspecial from '@/assets/img/invitado-especial.webp'
 import mcpArquitecturaEs from '@/assets/img/mcp-arquitectura.es.svg'
 import mcpArquitecturaEn from '@/assets/img/mcp-arquitectura.en.svg'
@@ -75,14 +79,16 @@ export interface MediaAsset {
 export interface FeaturedProject {
   slug: string
   title: Localized
-  // 1. una línea de propósito (qué problema resuelve)
-  tagline: Localized
+  // Texto de la tarjeta: de 190 a 230 caracteres en cada idioma, para que todas midan parecido (hay una prueba)
+  summary: Localized
+  // 1. una línea de propósito (qué problema resuelve). Solo con página de detalle, igual que el reto y el estado
+  tagline?: Localized
   // 2. contexto: académico/personal, cliente real, duración, solo/equipo
   context: Localized
   // Versión corta de context para la etiqueta de nivel de la tarjeta
   kind: Localized
   // 3. el reto técnico interesante
-  challenge: Localized
+  challenge?: Localized
   // 4. stack
   techs: TechRef[]
   // 5. resultado/estado. Se omite si no hay nada verificable que decir.
@@ -93,8 +99,6 @@ export interface FeaturedProject {
   media: MediaAsset
   // Miniatura propia cuando media es un diagrama con texto muy pequeño para la tarjeta
   thumb?: MediaAsset
-  // Texto reducido: sin reto técnico ni estado
-  compact?: boolean
   // Derivado (withDerivedDetail): solo si hay galería o secciones, para no enlazar a una página vacía
   hasDetail: boolean
   detail?: {
@@ -127,6 +131,10 @@ const featuredProjectData: FeaturedProjectData[] = [
   {
     slug: 'diskflow',
     ...projectMeta['diskflow'],
+    summary: {
+      es: 'Aplicación de escritorio que muestra en qué se va el espacio de tus carpetas con un treemap y una tabla sincronizados. Su motor en Go indexa ~100k archivos en ~2.4 s con menos de 10 MB de heap, y nunca modifica nada.',
+      en: 'A desktop app that shows where your disk space goes through a synchronized treemap and table. Its Go engine indexes ~100k files in ~2.4 s using under 10 MB of heap, and it never modifies anything.',
+    },
     context: {
       es: 'Proyecto personal · individual · 2026 · en desarrollo activo',
       en: 'Personal project · solo · 2026 · in active development',
@@ -252,6 +260,10 @@ const featuredProjectData: FeaturedProjectData[] = [
   {
     slug: 'dapa-logistica',
     ...projectMeta['dapa-logistica'],
+    summary: {
+      es: 'Plataforma para una empresa de transporte: cotizaciones, asignación de servicios, vehículos y reportes. El administrador edita el formulario de cotización sin tocar código, y cada respuesta llega lista para revisar.',
+      en: 'A platform for a transportation company: quotes, service assignment, vehicles and reports. The administrator edits the quote form without touching code, and every answer arrives ready for review.',
+    },
     context: {
       es: 'Proyecto académico · en equipo · cliente real (transporte) · 1 año · Scrum/Jira',
       en: 'Academic project · team · real client (transportation) · 1 year · Scrum/Jira',
@@ -289,36 +301,75 @@ const featuredProjectData: FeaturedProjectData[] = [
       gallery: [
         {
           type: 'image',
-          src: logisticaLanding,
+          src: logisticaFormulario,
           alt: {
-            es: 'Sitio público de la empresa, con el acceso al formulario de cotización',
-            en: "The company's public website, with the entry point to the quote form",
+            es: 'El administrador del formulario de cotización: cada pregunta se reordena, edita, desactiva o marca como obligatoria sin tocar código',
+            en: 'The quote form manager: each question can be reordered, edited, disabled or made required without touching code',
           },
         },
         {
           type: 'image',
-          src: logisticaCotizaciones,
-          alt: { es: 'Cotizaciones de los clientes', en: 'Client quotes' },
+          src: logisticaMovil,
+          alt: {
+            es: 'En el teléfono: el formulario que llena el cliente, los servicios asignados a un conductor y el rastreo público de la carga',
+            en: 'On the phone: the form a client fills in, the services assigned to a driver and the public shipment tracking',
+          },
+        },
+        {
+          type: 'image',
+          src: logisticaAsignacion,
+          alt: {
+            es: 'Asignación de un servicio pendiente: se elige conductor, vehículo y ayudante, con los datos del cliente y el precio',
+            en: 'Assigning a pending service: choosing the driver, vehicle and helper, with the client details and the price',
+          },
+        },
+        {
+          type: 'image',
+          src: logisticaProgreso,
+          alt: {
+            es: 'Seguimiento de un servicio en curso, con la carga ya recogida, su conductor, vehículo y ayudante',
+            en: 'Tracking a service in progress, with the cargo already collected and its driver, vehicle and helper',
+          },
         },
         {
           type: 'image',
           src: logisticaVehiculos,
-          alt: { es: 'Módulo de gestión de vehículos', en: 'Vehicle management module' },
+          alt: {
+            es: 'Los vehículos de la empresa, con capacidad, disponibilidad y vencimiento del seguro',
+            en: 'The company\'s vehicles, with capacity, availability and insurance expiry',
+          },
         },
         {
           type: 'image',
-          src: logisticaFormulario,
-          alt: { es: 'Formulario para los clientes', en: 'The form clients fill in' },
+          src: logisticaFinanciero,
+          alt: {
+            es: 'Reporte financiero: ingresos, egresos y saldo del período, con el detalle exportable a CSV',
+            en: 'Financial report: income, expenses and balance for the period, with details that export to CSV',
+          },
         },
         {
           type: 'image',
-          src: logisticaFormCreacion,
-          alt: { es: 'Módulo para la gestión del formulario', en: 'Form management module' },
+          src: logisticaDesempeno,
+          alt: {
+            es: 'Reporte de desempeño por conductor: viajes completados, tasa de cumplimiento y participación en los pedidos',
+            en: 'Performance report by driver: completed trips, fulfillment rate and share of orders',
+          },
         },
         {
           type: 'image',
-          src: logisticaFinancial,
-          alt: { es: 'Dashboard general con KPIs y alertas', en: 'Main dashboard with KPIs and alerts' },
+          src: logisticaHistorial,
+          alt: {
+            es: 'Historial de servicios completados, con cliente, origen, destino y monto',
+            en: 'History of completed services, with client, origin, destination and amount',
+          },
+        },
+        {
+          type: 'image',
+          src: logisticaInicio,
+          alt: {
+            es: 'Sitio público de la empresa, con el acceso al formulario de cotización',
+            en: 'The company\'s public website, with the entry point to the quote form',
+          },
         },
       ],
       stats: [
@@ -361,6 +412,10 @@ const featuredProjectData: FeaturedProjectData[] = [
   {
     slug: 'mcp-desde-cero',
     ...projectMeta['mcp-desde-cero'],
+    summary: {
+      es: 'Asistente de restaurante que responde sobre recetas, inventario y alérgenos. Escribí a mano el cliente y el servidor del Model Context Protocol, sin SDK, para entender qué viaja realmente entre el modelo y sus herramientas.',
+      en: 'A restaurant assistant that answers questions about recipes, inventory and allergens. I wrote the Model Context Protocol client and server by hand, without an SDK, to see what travels between the model and its tools.',
+    },
     context: { es: 'Proyecto académico · individual · septiembre 2026', en: 'Academic project · solo · September 2026' },
     kind: { es: 'Académico · individual', en: 'Academic · solo' },
     challenge: {
@@ -499,25 +554,20 @@ const featuredProjectData: FeaturedProjectData[] = [
   {
     slug: 'fundacion-hannah',
     title: { es: 'Sistema de gestión para Fundación Hannah', en: 'Management system for Fundación Hannah' },
-    tagline: {
-      es: 'Plataforma web para una ONG real con control de pacientes, donaciones, eventos y voluntarios, además de un sitio público para dar visibilidad a la fundación.',
-      en: 'A web platform for a real non-profit to manage patients, donations, events and volunteers, plus a public website to give the foundation visibility.',
+    summary: {
+      es: 'Plataforma para una ONG que reúne pacientes, donaciones, eventos y voluntarios en un solo lugar, con un sitio público. La hacemos en equipo; yo me encargo del backend. El reto es que personal no técnico la use sin ayuda.',
+      en: 'A platform for a non-profit that brings patients, donations, events and volunteers together, plus a public website. We build it as a team; I own the backend. The challenge is letting non-technical staff use it unaided.',
     },
     context: {
       es: 'Proyecto académico · en equipo · cliente real (ONG) · en curso · mi rol: backend',
       en: 'Academic project · team · real client (non-profit) · ongoing · my role: backend',
     },
     kind: { es: 'Académico · en equipo · cliente real', en: 'Academic · team · real client' },
-    challenge: {
-      es: 'Desarrollar en equipo el sistema completo a partir de las especificaciones de la fundación, siguiendo fases formales de ingeniería de software y con roles separados: yo me encargué del backend. El reto es centralizar pacientes, donaciones, eventos y voluntarios en una sola plataforma que el personal no técnico pueda usar sin ayuda.',
-      en: "Building the whole system as a team from the foundation's specifications, following formal software engineering phases with separate roles: I was responsible for the backend. The challenge is bringing patients, donations, events and volunteers together in a single platform that non-technical staff can use on their own.",
-    },
     techs: [
       { name: 'Go', icon: goLogo },
       { name: 'Vue', icon: vueLogo },
       { name: 'Supabase', icon: supabaseLogo },
     ],
-    status: { es: 'En desarrollo activo.', en: 'In active development.' },
     links: {
       privacyNote: {
         es: 'El repositorio y el sistema interno son privados por confidencialidad del cliente. El sitio público se enlazará cuando esté en línea.',
@@ -536,27 +586,18 @@ const featuredProjectData: FeaturedProjectData[] = [
   },
   {
     slug: 'recomendador-peliculas',
-    compact: true,
     title: { es: 'Recomendador de películas', en: 'Movie recommender' },
-    tagline: {
-      es: 'Motor de recomendación que consume la API de TMDB y aplica un modelo basado en grafos para sugerir películas personalizadas.',
-      en: 'A recommendation engine that consumes the TMDB API and applies a graph-based model to suggest personalized movies.',
+    summary: {
+      es: 'Recomendador que modela usuarios, películas, géneros y actores como un grafo en Neo4j, con datos de TMDB. Cada sugerencia sale de recorrer esas conexiones, así que se puede explicar por qué aparece en la lista.',
+      en: 'A recommender that models users, movies, genres and actors as a graph in Neo4j, with data from TMDB. Every suggestion comes from walking those connections, so it is possible to explain why it is on the list.',
     },
     context: { es: 'Proyecto académico · en equipo', en: 'Academic project · team' },
     kind: { es: 'Académico · en equipo', en: 'Academic · team' },
-    challenge: {
-      es: 'Modelar relaciones (usuarios, películas, géneros, actores) como grafo para que las recomendaciones surjan de recorrer conexiones, en vez de reglas fijas. Resultado: recomendaciones explicables por conexiones reales entre el contenido y el usuario.',
-      en: 'Modeling relationships (users, movies, genres, actors) as a graph so that recommendations come from traversing connections instead of fixed rules. The result: recommendations that can be explained by real connections between the content and the user.',
-    },
     techs: [
       { name: 'Go', icon: goLogo },
       { name: 'Vue', icon: vueLogo },
       { name: 'Neo4j', icon: neo4jLogo },
     ],
-    status: {
-      es: 'Repositorios públicos; sin demo desplegada.',
-      en: 'Public repositories; no live demo.',
-    },
     links: {
       repos: [
         {
@@ -580,18 +621,13 @@ const featuredProjectData: FeaturedProjectData[] = [
   },
   {
     slug: 'simulador-incendio',
-    compact: true,
     title: { es: 'Simulador de incendio forestal', en: 'Wildfire simulator' },
-    tagline: {
-      es: 'Simulador web que resuelve ecuaciones diferenciales sobre una malla 2D, con viento, pendiente y humedad, y muestra el avance del fuego en 3D en el navegador. Yo hice la integración: API, WebSocket con protocolo binario, base del frontend y experimentos automáticos.',
-      en: 'A web simulator that solves differential equations on a 2D grid, with wind, slope and moisture, and shows the fire spreading in 3D in the browser. I built the integration: API, WebSocket with a binary protocol, frontend core and automated experiments.',
+    summary: {
+      es: 'Simulador que resuelve ecuaciones diferenciales sobre una malla 2D, con viento, pendiente y humedad, y muestra el fuego en 3D en el navegador. Yo hice la integración: API, WebSocket binario y base del frontend.',
+      en: 'A simulator that solves differential equations on a 2D grid, with wind, slope and moisture, and shows the fire in 3D in the browser. I built the integration: API, binary WebSocket and the frontend core.',
     },
     context: { es: 'Proyecto académico · en equipo · noviembre 2026', en: 'Academic project · team · November 2026' },
     kind: { es: 'Académico · en equipo', en: 'Academic · team' },
-    challenge: {
-      es: 'Llevar cada cuadro de la simulación del solver en Python al navegador sin bloquear la interfaz.',
-      en: 'Getting every simulation frame from the Python solver to the browser without blocking the interface.',
-    },
     techs: [
       { name: 'Python', icon: pythonLogo },
       { name: 'FastAPI' },
@@ -612,18 +648,13 @@ const featuredProjectData: FeaturedProjectData[] = [
   },
   {
     slug: 'als-cuda',
-    compact: true,
     title: { es: 'Recomendador ALS en CUDA', en: 'ALS recommender on CUDA' },
-    tagline: {
-      es: 'Filtrado colaborativo sobre 32 millones de calificaciones, con el mismo algoritmo en CPU y GPU para medir la diferencia. El top-10 usa un kernel CUDA propio y es 47 veces más rápido que en CPU; de punta a punta, 4,6 veces. Yo escribí el código y el benchmark.',
-      en: 'Collaborative filtering over 32 million ratings, with the same algorithm on CPU and GPU to measure the difference. The top-10 step uses a custom CUDA kernel and runs 47 times faster than on CPU; end to end, 4.6 times. I wrote the code and the benchmark.',
+    summary: {
+      es: 'Filtrado colaborativo sobre 32 millones de calificaciones, con el mismo algoritmo en CPU y GPU. El top-10 usa un kernel CUDA propio y es 47 veces más rápido; de punta a punta, 4,6. Yo escribí el código y el benchmark.',
+      en: 'Collaborative filtering over 32 million ratings, with the same algorithm on CPU and GPU. The top-10 step uses a custom CUDA kernel and runs 47 times faster; end to end, 4.6. I wrote the code and the benchmark.',
     },
     context: { es: 'Laboratorio académico · en equipo · noviembre 2026', en: 'Academic lab · team · November 2026' },
     kind: { es: 'Académico · en equipo', en: 'Academic · team' },
-    challenge: {
-      es: 'Calcular el top-10 de 200 mil usuarios en una GPU de 6 GB sin quedarse sin memoria.',
-      en: 'Computing the top 10 for 200 thousand users on a 6 GB GPU without running out of memory.',
-    },
     techs: [{ name: 'Python', icon: pythonLogo }, { name: 'CUDA' }, { name: 'CuPy' }],
     links: {
       repos: [{ label: { es: 'Repositorio', en: 'Repository' }, url: 'https://github.com/DiegoOF07/cuda-als-recommender' }],
@@ -639,28 +670,19 @@ const featuredProjectData: FeaturedProjectData[] = [
   },
   {
     slug: 'optimizador-rutas',
-    compact: true,
     title: { es: 'Optimizador de rutas con algoritmos genéticos', en: 'Route optimizer with genetic algorithms' },
-    tagline: {
-      es: 'Aplicación web que busca un recorrido corto entre varios destinos con un algoritmo genético y lo dibuja sobre un mapa interactivo.',
-      en: 'A web app that searches for a short route between several destinations with a genetic algorithm and draws it on an interactive map.',
+    summary: {
+      es: 'Aplicación web que busca un recorrido corto entre un máximo de 15 destinos y lo dibuja en Google Maps. Usa un algoritmo genético, porque probar todas las rutas no es viable; busca una buena ruta, sin garantizar la óptima.',
+      en: 'A web app that searches for a short route between up to 15 destinations and draws it on Google Maps. It uses a genetic algorithm, since trying every route is not feasible; it aims for a good route, not a guaranteed optimum.',
     },
     context: { es: 'Proyecto académico · en equipo', en: 'Academic project · team' },
     kind: { es: 'Académico · en equipo', en: 'Academic · team' },
-    challenge: {
-      es: 'Abordar un problema de ruteo con explosión combinatoria, donde probar todas las rutas no es viable, con un algoritmo genético sobre datos geográficos reales: hasta 15 destinos dentro de un radio de 100 km, buscando reducir la distancia total del recorrido sin garantizar el óptimo. El backend en FastAPI corre en Google Cloud y el resultado se traza sobre Google Maps.',
-      en: 'Tackling a routing problem with combinatorial explosion, where trying every route is not feasible, with a genetic algorithm over real geographic data: up to 15 destinations within a 100 km radius, working to reduce the total distance travelled without guaranteeing the optimum. The FastAPI backend runs on Google Cloud and the result is drawn on Google Maps.',
-    },
     techs: [
       { name: 'Python', icon: pythonLogo },
       { name: 'FastAPI' },
       { name: 'React', icon: reactLogo },
       { name: 'Google Cloud Platform', icon: gcpLogo },
     ],
-    status: {
-      es: 'Repositorio público; sin demo desplegada.',
-      en: 'Public repository; no live demo.',
-    },
     links: {
       repos: [
         {

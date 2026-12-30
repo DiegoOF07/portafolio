@@ -58,7 +58,7 @@ const onSlideChange = (swiper: any) => {
 
       <p class="detail-level">{{ levelOf(project.slug) }} · {{ t(project.kind) }}</p>
       <h1>{{ t(project.title) }}</h1>
-      <p class="tagline">{{ t(project.tagline) }}</p>
+      <p v-if="project.tagline" class="tagline">{{ t(project.tagline) }}</p>
 
       <div class="meta-grid">
         <div>
@@ -67,7 +67,7 @@ const onSlideChange = (swiper: any) => {
         </div>
         <div>
           <h3>{{ m.project.challenge }}</h3>
-          <p>{{ t(project.challenge) }}</p>
+          <p v-if="project.challenge">{{ t(project.challenge) }}</p>
         </div>
         <div v-if="project.status">
           <h3>{{ m.project.status }}</h3>
