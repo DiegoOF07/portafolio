@@ -19,6 +19,8 @@ const justUnlocked = ref(false)
 const secretFound = computed(() => state.value.secrets === 1)
 
 const commit = (next: VisitState) => {
+  // El estado es global: al prerenderizar pasaría de una página a otra
+  if (import.meta.env.SSR) return
   state.value = next
   try {
     sessionStorage.setItem(STORAGE_KEY, JSON.stringify(next))

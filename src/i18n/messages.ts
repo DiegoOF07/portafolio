@@ -1,9 +1,14 @@
 const es = {
   meta: {
-    title: 'Diego Flores — Full-Stack Developer',
+    title: 'Diego Flores, Desarrollador Full-Stack en Guatemala',
     description:
       'Desarrollador full-stack (Go, Vue, TypeScript, PostgreSQL) con proyectos para clientes reales y herramientas propias. Disponible para trabajo remoto.',
     imageAlt: 'Diego Flores, Full-Stack Developer en Guatemala, disponible para trabajo remoto',
+  },
+  notFound: {
+    pageTitle: 'Página no encontrada — Diego Flores',
+    title: 'Esta página no existe.',
+    back: 'Ir al inicio',
   },
   nav: {
     inicio: 'Inicio',
@@ -98,10 +103,15 @@ const es = {
 
 const en: typeof es = {
   meta: {
-    title: 'Diego Flores — Full-Stack Developer',
+    title: 'Diego Flores, Full-Stack Developer in Guatemala',
     description:
       'Full-stack developer (Go, Vue, TypeScript, PostgreSQL) with projects for real clients and tools of my own. Open to remote work.',
     imageAlt: 'Diego Flores, Full-Stack Developer in Guatemala, open to remote work',
+  },
+  notFound: {
+    pageTitle: 'Page not found — Diego Flores',
+    title: 'This page does not exist.',
+    back: 'Go to the home page',
   },
   nav: {
     inicio: 'Home',
