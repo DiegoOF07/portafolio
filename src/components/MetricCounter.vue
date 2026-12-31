@@ -14,6 +14,7 @@ const progress = ref(1)
 let frame = 0
 
 const run = () => {
+  if (import.meta.env.SSR) return
   cancelAnimationFrame(frame)
   if (!parts.value || reduced.value) return
   const start = performance.now()

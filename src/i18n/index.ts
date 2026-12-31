@@ -12,7 +12,7 @@ export type Localized = Record<Locale, string>
 declare module 'vue-router' {
   interface RouteMeta {
     locale?: Locale
-    page?: 'home' | 'project'
+    page?: 'home' | 'project' | 'not-found'
   }
 }
 
