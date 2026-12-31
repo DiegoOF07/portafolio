@@ -3,6 +3,7 @@ import Home from '@/pages/Home.vue'
 import ProjectDetail from '@/pages/ProjectDetail.vue'
 import { localeOf } from '@/i18n'
 import { messages } from '@/i18n/messages'
+import { pageTitle, projectMeta } from '@/data/project-meta'
 
 // Español en la raíz para no romper las URLs ya compartidas
 const routes: RouteRecordRaw[] = [
@@ -29,8 +30,9 @@ const router = createRouter({
 router.afterEach((to) => {
   const locale = localeOf(to)
   document.documentElement.lang = locale
-  document.title = messages[locale].meta.title
-  document.querySelector('meta[name="description"]')?.setAttribute('content', messages[locale].meta.description)
+  const project = to.meta.page === 'project' ? Object.entries(projectMeta).find(([slug]) => slug === to.params.slug)?.[1] : undefined
+  document.title = project ? pageTitle(project.title[locale]) : messages[locale].meta.title
+  document.querySelector('meta[name="description"]')?.setAttribute('content', project?.tagline[locale] ?? messages[locale].meta.description)
 })
 
 export default router

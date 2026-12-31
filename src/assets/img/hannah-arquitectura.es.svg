@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Arquitectura del sistema de Fundación Hannah">
+  <!-- Colores en hex literal: un SVG dentro de <img> no lee las variables CSS de la página -->
+  <style>
+    text { font-family: 'IBM Plex Sans', system-ui, sans-serif; }
+    .ink { fill: #F2EAE0; } .dim { fill: #A8988B; } .sig { fill: #E0A33A; }
+  </style>
+  <rect width="1200" height="675" fill="#120E0C"/>
+  <rect x="60" y="48" width="520" height="130" rx="6" fill="#1A1411" stroke="#F2EAE0" stroke-opacity="0.16" stroke-width="2"/>
+  <text class="ink" x="320" y="106" font-size="34" font-weight="600" text-anchor="middle">Sitio público</text>
+  <text class="dim" x="320" y="148" font-size="26" font-weight="400" text-anchor="middle">Vue</text>
+  <rect x="620" y="48" width="520" height="130" rx="6" fill="#1A1411" stroke="#F2EAE0" stroke-opacity="0.16" stroke-width="2"/>
+  <text class="ink" x="880" y="106" font-size="34" font-weight="600" text-anchor="middle">Panel interno</text>
+  <text class="dim" x="880" y="148" font-size="26" font-weight="400" text-anchor="middle">Vue</text>
+  <path d="M320 182V228M312 218L320 229L328 218" fill="none" stroke="#E0A33A" stroke-width="2.5"/>
+  <path d="M880 182V228M872 218L880 229L888 218" fill="none" stroke="#E0A33A" stroke-width="2.5"/>
+  <rect x="60" y="236" width="1080" height="214" rx="6" fill="#1A1411" stroke="#E0A33A" stroke-opacity="0.6" stroke-width="2"/>
+  <text class="sig" x="600" y="288" font-size="36" font-weight="600" text-anchor="middle">API · Go</text>
+  <rect x="90" y="322" width="246" height="96" rx="6" fill="#120E0C" stroke="#F2EAE0" stroke-opacity="0.16" stroke-width="2"/>
+  <text class="ink" x="213" y="380" font-size="30" font-weight="400" text-anchor="middle">Pacientes</text>
+  <rect x="348" y="322" width="246" height="96" rx="6" fill="#120E0C" stroke="#F2EAE0" stroke-opacity="0.16" stroke-width="2"/>
+  <text class="ink" x="471" y="380" font-size="30" font-weight="400" text-anchor="middle">Donaciones</text>
+  <rect x="606" y="322" width="246" height="96" rx="6" fill="#120E0C" stroke="#F2EAE0" stroke-opacity="0.16" stroke-width="2"/>
+  <text class="ink" x="729" y="380" font-size="30" font-weight="400" text-anchor="middle">Eventos</text>
+  <rect x="864" y="322" width="246" height="96" rx="6" fill="#120E0C" stroke="#F2EAE0" stroke-opacity="0.16" stroke-width="2"/>
+  <text class="ink" x="987" y="380" font-size="30" font-weight="400" text-anchor="middle">Voluntarios</text>
+  <path d="M600 454V500M592 490L600 501L608 490" fill="none" stroke="#E0A33A" stroke-width="2.5"/>
+  <rect x="60" y="508" width="1080" height="120" rx="6" fill="#1A1411" stroke="#F2EAE0" stroke-opacity="0.16" stroke-width="2"/>
+  <text class="ink" x="600" y="562" font-size="34" font-weight="600" text-anchor="middle">Supabase</text>
+  <text class="dim" x="600" y="604" font-size="26" font-weight="400" text-anchor="middle">PostgreSQL · autenticación · archivos</text>
+</svg>

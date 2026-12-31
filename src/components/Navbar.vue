@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, computed, watch, nextTick, onUnmounted } from 'vue'
 import { useRoute } from 'vue-router'
-import { ArrowLeft, Menu, X, Download } from 'lucide-vue-next'
+import { ArrowLeft, Menu, X, Download } from '@lucide/vue'
 import Automap from './Automap.vue'
 import StatusBar from './StatusBar.vue'
 import { useLocale, homeRoute, CV_FILES } from '@/i18n'

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { Link, Github, Play } from 'lucide-vue-next'
+import { Link, Play } from '@lucide/vue'
+import BrandIcon from '@/components/BrandIcon.vue'
 import MediaSlot from '@/components/MediaSlot.vue'
 import TechBadge from './TechBadge.vue'
 import type { ExperimentProject } from '@/data/projects'
@@ -32,7 +33,7 @@ const techIcons = computed(() =>
         <li v-for="part in project.parts" :key="part.repo">
           <span class="part-name">{{ t(part.name) }}</span>
           <a class="link-quiet" :href="part.repo" target="_blank" rel="noopener noreferrer">
-            <Github :size="14" aria-hidden="true" /> Repo
+            <BrandIcon name="github" :size="14" /> Repo
           </a>
           <a v-if="part.video" class="link-quiet" :href="part.video" target="_blank" rel="noopener noreferrer">
             <Play :size="14" aria-hidden="true" /> Video
@@ -52,7 +53,7 @@ const techIcons = computed(() =>
           target="_blank"
           rel="noopener noreferrer"
         >
-          <Github :size="16" aria-hidden="true" /> {{ t(repo.label) }}
+          <BrandIcon name="github" :size="16" /> {{ t(repo.label) }}
         </a>
       </div>
     </div>
