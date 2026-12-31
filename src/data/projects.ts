@@ -38,6 +38,11 @@ import diskflowExplorerDark from '@/assets/img/diskflow-explorer-dark.webp'
 import diskflowExplorerLight from '@/assets/img/diskflow-explorer-light.webp'
 import diskflowHomeDark from '@/assets/img/diskflow-home-dark.webp'
 import diskflowHomeLight from '@/assets/img/diskflow-home-light.webp'
+import hannahServicios from '@/assets/img/hannah-servicios.webp'
+import hannahAyudar from '@/assets/img/hannah-ayudar.webp'
+import hannahValores from '@/assets/img/hannah-valores.webp'
+import hannahMovil from '@/assets/img/hannah-movil.webp'
+import hannahPrivacidad from '@/assets/img/hannah-privacidad.webp'
 import hannahArquitecturaEs from '@/assets/img/hannah-arquitectura.es.svg'
 import hannahArquitecturaEn from '@/assets/img/hannah-arquitectura.en.svg'
 import recomendadorPanel from '@/assets/img/recomendador-panel.webp'
@@ -553,7 +558,7 @@ const featuredProjectData: FeaturedProjectData[] = [
   },
   {
     slug: 'fundacion-hannah',
-    title: { es: 'Sistema de gestión para Fundación Hannah', en: 'Management system for Fundación Hannah' },
+    ...projectMeta['fundacion-hannah'],
     summary: {
       es: 'Plataforma para una ONG que reúne pacientes, donaciones, eventos y voluntarios en un solo lugar, con un sitio público. La hacemos en equipo; yo me encargo del backend. El reto es que personal no técnico la use sin ayuda.',
       en: 'A platform for a non-profit that brings patients, donations, events and volunteers together, plus a public website. We build it as a team; I own the backend. The challenge is letting non-technical staff use it unaided.',
@@ -563,25 +568,100 @@ const featuredProjectData: FeaturedProjectData[] = [
       en: 'Academic project · team · real client (non-profit) · ongoing · my role: backend',
     },
     kind: { es: 'Académico · en equipo · cliente real', en: 'Academic · team · real client' },
+    challenge: {
+      es: 'Desarrollar en equipo el sistema completo a partir de las especificaciones de la fundación, siguiendo fases formales de ingeniería de software y con roles separados: yo me encargo del backend. El reto es centralizar pacientes, donaciones, eventos y voluntarios en una sola plataforma que el personal no técnico pueda usar sin ayuda.',
+      en: 'Building the whole system as a team from the foundation\'s specifications, following formal software engineering phases with separate roles: I am responsible for the backend. The challenge is bringing patients, donations, events and volunteers together in a single platform that non-technical staff can use on their own.',
+    },
     techs: [
       { name: 'Go', icon: goLogo },
       { name: 'Vue', icon: vueLogo },
       { name: 'Supabase', icon: supabaseLogo },
     ],
+    status: {
+      es: 'El sitio público está en línea. El panel interno y la API siguen en desarrollo.',
+      en: 'The public website is live. The internal dashboard and the API are still in development.',
+    },
     links: {
+      demo: 'https://fundahannah.org.gt',
       privacyNote: {
-        es: 'El repositorio y el sistema interno son privados por confidencialidad del cliente. El sitio público se enlazará cuando esté en línea.',
-        en: "The repository and the internal system are private to protect the client's confidentiality. The public website will be linked once it is live.",
+        es: 'El repositorio y el sistema interno son privados por confidencialidad del cliente.',
+        en: 'The repository and the internal system are private to protect the client\'s confidentiality.',
       },
-      // TODO: demo pública cuando el sitio público esté en línea
     },
     media: {
-      type: 'diagram',
-      src: { es: hannahArquitecturaEs, en: hannahArquitecturaEn },
+      type: 'image',
+      src: hannahServicios,
       alt: {
-        es: 'Diagrama: el sitio público y el panel interno en Vue consumen una API en Go con pacientes, donaciones, eventos y voluntarios, que usa Supabase para la base de datos, la autenticación y los archivos',
-        en: 'Diagram: the public website and the internal dashboard in Vue use a Go API covering patients, donations, events and volunteers, which relies on Supabase for the database, authentication and storage',
+        es: 'Página de servicios del sitio público de la fundación, con las formas en que acompaña a pacientes y familias',
+        en: 'The services page of the foundation\'s public website, with the ways it supports patients and families',
       },
+    },
+    detail: {
+      gallery: [
+        {
+          type: 'image',
+          src: hannahAyudar,
+          alt: {
+            es: 'El sitio público: a quién acompaña la fundación y las formas de ayudar',
+            en: 'The public website: who the foundation supports and the ways to help',
+          },
+        },
+        {
+          type: 'image',
+          src: hannahValores,
+          alt: {
+            es: 'Página Nosotros, con la misión, la visión y los valores de la fundación',
+            en: 'The About page, with the foundation\'s mission, vision and values',
+          },
+        },
+        {
+          type: 'image',
+          src: hannahMovil,
+          alt: {
+            es: 'El sitio en el teléfono: servicios, misión y visión, y el formulario de contacto',
+            en: 'The website on the phone: services, mission and vision, and the contact form',
+          },
+        },
+        {
+          type: 'image',
+          src: hannahPrivacidad,
+          alt: {
+            es: 'Política de privacidad, que explica qué datos recogen los formularios y para qué',
+            en: 'The privacy policy, which explains what data the forms collect and why',
+          },
+        },
+        {
+          type: 'diagram',
+          src: { es: hannahArquitecturaEs, en: hannahArquitecturaEn },
+          alt: {
+            es: 'Diagrama: el sitio público y el panel interno en Vue consumen una API en Go con pacientes, donaciones, eventos y voluntarios, que usa Supabase para la base de datos, la autenticación y los archivos',
+            en: 'Diagram: the public website and the internal dashboard in Vue use a Go API covering patients, donations, events and volunteers, which relies on Supabase for the database, authentication and storage',
+          },
+        },
+      ],
+      sections: [
+        {
+          heading: { es: 'Qué problema resuelve', en: 'The problem it solves' },
+          body: {
+            es: 'Una fundación que acompaña a pacientes con enfermedades complejas y a sus familias necesitaba reunir en un solo lugar la información de pacientes, donaciones, eventos y voluntarios. También necesitaba un sitio donde darse a conocer y donde la gente pudiera ofrecer su ayuda.',
+            en: 'A foundation that supports patients with complex illnesses and their families needed to bring its patient, donation, event and volunteer information together in one place. It also needed a website to make itself known and where people could offer their help.',
+          },
+        },
+        {
+          heading: { es: 'Sitio público', en: 'Public website' },
+          body: {
+            es: 'Presenta los servicios, la historia y los valores de la fundación, y tiene secciones para donar, ser voluntario, ver la tienda solidaria y ponerse en contacto. Las capturas de esta página muestran solo este sitio y evitan las fotos de pacientes.',
+            en: 'It presents the foundation\'s services, history and values, with sections to donate, volunteer, browse the charity shop and get in touch. The screenshots on this page show only this website and leave out photos of patients.',
+          },
+        },
+        {
+          heading: { es: 'Mi parte: el backend', en: 'My part: the backend' },
+          body: {
+            es: 'Una API en Go separada en capas: los handlers validan el formato de cada petición, los servicios aplican las reglas de negocio y los permisos, y los repositorios guardan los datos. Supabase aporta la base de datos PostgreSQL, la autenticación y los archivos.',
+            en: 'A layered Go API: handlers validate the format of each request, services apply the business rules and permissions, and repositories store the data. Supabase provides the PostgreSQL database, authentication and file storage.',
+          },
+        },
+      ],
     },
   },
   {

@@ -29,6 +29,13 @@ export const projectMeta = {
       en: "A conversational assistant that answers questions about a restaurant's recipes, inventory and allergens, with a client that can talk to any MCP server and a server of my own that handles the domain.",
     },
   },
+  'fundacion-hannah': {
+    title: { es: 'Sistema de gestión para Fundación Hannah', en: 'Management system for Fundación Hannah' },
+    tagline: {
+      es: 'Plataforma web para una ONG real con control de pacientes, donaciones, eventos y voluntarios, además de un sitio público para dar visibilidad a la fundación.',
+      en: 'A web platform for a real non-profit to manage patients, donations, events and volunteers, plus a public website to give the foundation visibility.',
+    },
+  },
 } satisfies Record<string, ProjectMeta>
 
 export const projectPaths = (slug: string) => ({ es: `/proyectos/${slug}`, en: `/en/projects/${slug}` })
