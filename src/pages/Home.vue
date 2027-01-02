@@ -322,7 +322,8 @@ onBeforeUnmount(() => clearTimeout(copyTimer))
 /* Experimentales */
 .experiments-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  /* Dos por fila: con cuatro tarjetas, tres columnas dejaban una sola abajo */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
   gap: 1.5rem;
   /* Cada tarjeta mide su contenido; las imágenes comparten proporción, así que los bordes superiores alinean */
   align-items: start;

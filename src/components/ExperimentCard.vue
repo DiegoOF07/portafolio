@@ -30,9 +30,9 @@ const techIcons = computed(() =>
       </div>
       <!-- Serie de varios repos: una fila por pieza en vez de seis links sueltos -->
       <ul v-if="project.parts" class="parts">
-        <li v-for="part in project.parts" :key="part.repo">
+        <li v-for="part in project.parts" :key="part.name.es">
           <span class="part-name">{{ t(part.name) }}</span>
-          <a class="link-quiet" :href="part.repo" target="_blank" rel="noopener noreferrer">
+          <a v-if="part.repo" class="link-quiet" :href="part.repo" target="_blank" rel="noopener noreferrer">
             <BrandIcon name="github" :size="14" /> Repo
           </a>
           <a v-if="part.video" class="link-quiet" :href="part.video" target="_blank" rel="noopener noreferrer">
