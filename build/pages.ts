@@ -1,6 +1,6 @@
 // Las redes y muchos bots leen el HTML sin ejecutar JS: cada página necesita su propio archivo con sus metadatos.
 // Al cambiar de dominio basta con editar SITE: el build lo aplica a todas las páginas, al sitemap y a robots.txt
-export const SITE = 'https://diego-o-flores-portfolio.netlify.app'
+export const SITE = 'https://www.diegofloresdev.com'
 
 export interface PageMeta {
   locale: 'es' | 'en'
