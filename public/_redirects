@@ -1,0 +1,2 @@
+# La dirección vieja lleva a la misma página en el dominio propio. Las vistas previas usan otra dirección y no cambian
+https://diego-o-flores-portfolio.netlify.app/* https://www.diegofloresdev.com/:splat 301!

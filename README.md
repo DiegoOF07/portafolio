@@ -2,7 +2,7 @@
 
 Mi portafolio, bilingüe (español e inglés), con estética de terminal y HUD retro: un automapa como índice, una mira que enmarca los proyectos y una pantalla de resultados al final del recorrido.
 
-**En línea:** https://diego-o-flores-portfolio.netlify.app
+**En línea:** https://www.diegofloresdev.com
 
 ## Stack
 
